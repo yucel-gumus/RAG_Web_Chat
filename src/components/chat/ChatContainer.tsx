@@ -195,8 +195,8 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
         disabled={!canChat}
         placeholder={
           canChat
-            ? 'Web sitelerinden öğrendiğim bilgiler hakkında soru sorun...'
-            : 'Sohbet etmek için önce bir web sitesi ekleyin.'
+            ? 'Siteler hakkında bir soru sorun...'
+            : 'Önce bir web sitesi ekleyin.'
         }
       />
     </div>

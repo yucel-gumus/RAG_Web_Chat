@@ -291,9 +291,10 @@ const HomePage: React.FC = () => {
               <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6 text-[#253341]" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-extrabold text-[#253341] tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
-                <span className="truncate">RAG Web Sohbet</span>
-                <span className="hidden xs:inline-flex text-[10px] sm:text-xs bg-[#F2A488] text-[#253341] px-2 py-0.5 rounded-full font-bold shrink-0">
+              <h1 className="text-sm sm:text-lg font-extrabold text-[#253341] tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
+                <span className="sm:hidden">RAG Web</span>
+                <span className="hidden sm:inline">RAG Web Sohbet</span>
+                <span className="hidden sm:inline-flex text-xs bg-[#F2A488] text-[#253341] px-2 py-0.5 rounded-full font-bold shrink-0">
                   PRO
                 </span>
               </h1>
