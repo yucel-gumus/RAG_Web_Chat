@@ -34,8 +34,16 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
   const handleSendMessage = async (content: string) => {
     if (!content.trim() || loading || !canChat) return;
 
+    const historyPayload = messages
+      .filter((m) => !m.id.startsWith('welcome_') && !m.id.startsWith('error_') && m.content.trim())
+      .slice(-6)
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
     const userMessage: ChatMessageType = {
-      id: `user_${Date.now()}`,
+      id: `user_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       role: 'user',
       content,
       timestamp: new Date(),
@@ -53,6 +61,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
         body: JSON.stringify({
           message: content,
           conversationId: conversationId || undefined,
+          ...(historyPayload.length ? { history: historyPayload } : {}),
         }),
       });
 
@@ -108,43 +117,43 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
   return (
     <div className="h-full flex flex-col bg-[#F5F9F5]">
       {/* Header */}
-      <div className="bg-[#DCE3EA] border-b border-[#BCC7D2] p-4 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <div className="bg-[#DCE3EA] border-b border-[#BCC7D2] p-3 sm:p-4 shadow-xs">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             {onBack && (
               <Button
                 variant="secondary"
                 size="sm"
                 onClick={onBack}
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 shrink-0"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Geri
               </Button>
             )}
 
-            <div className="flex items-center gap-2.5">
-              <div className="bg-[#EC7D55] p-2 rounded-xl border border-[#AB421C]/30">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="bg-[#EC7D55] p-2 rounded-xl border border-[#AB421C]/30 shrink-0">
                 <MessageCircle className="h-5 w-5 text-[#253341]" />
               </div>
-              <div>
-                <h2 className="text-base font-bold text-[#253341] flex items-center gap-1.5">
-                  KENSAI Sohbet Akışı
-                  <Sparkles className="h-4 w-4 text-[#3E5164]" />
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-bold text-[#253341] flex items-center gap-1.5 truncate">
+                  <span className="truncate">KENSAI Sohbet Akışı</span>
+                  <Sparkles className="h-4 w-4 text-[#3E5164] shrink-0" />
                 </h2>
-                <p className="text-xs text-[#3E5164]">
+                <p className="text-xs text-[#3E5164] truncate">
                   {canChat ? 'Vektör Veritabanı Aktif' : 'Lütfen önce web sitesi ekleyin'}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Button
               variant="danger"
               size="sm"
               onClick={handleClearChat}
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-1.5 whitespace-nowrap"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Temizle
@@ -154,7 +163,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
       </div>
 
       {/* Messages Scroll Area */}
-      <div className="flex-1 overflow-y-auto p-5 min-h-0">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-5 min-h-0">
         <div className="max-w-4xl mx-auto space-y-5">
           {messages.map(message => (
             <ChatMessage key={message.id} message={message} />
@@ -163,12 +172,12 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
           {/* Loading Indicator */}
           {loading && (
             <div className="flex gap-3 items-center">
-              <div className="w-9 h-9 rounded-2xl bg-[#DCE3EA] text-[#253341] flex items-center justify-center border border-[#BCC7D2]">
+              <div className="w-9 h-9 rounded-2xl bg-[#DCE3EA] text-[#253341] flex items-center justify-center border border-[#BCC7D2] shrink-0">
                 <MessageCircle className="h-4 w-4" />
               </div>
               <div className="bg-[#DBE6DD] border border-[#BCC7D2] p-3.5 rounded-2xl shadow-xs">
                 <div className="flex items-center gap-2 text-sm text-[#253341] font-medium">
-                  <div className="animate-spin h-4 w-4 border-2 border-[#EC7D55] border-t-transparent rounded-full"></div>
+                  <div className="animate-spin h-4 w-4 border-2 border-[#EC7D55] border-t-transparent rounded-full shrink-0"></div>
                   <span>KENSAI web sitelerini tarıyor ve anlıyor...</span>
                 </div>
               </div>
@@ -187,7 +196,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ onBack, canChat }) => {
         placeholder={
           canChat
             ? 'Web sitelerinden öğrendiğim bilgiler hakkında soru sorun...'
-            : 'Sohbet etmek için lütfen sol panelden bir web sitesi ekleyin.'
+            : 'Sohbet etmek için önce bir web sitesi ekleyin.'
         }
       />
     </div>

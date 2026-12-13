@@ -5,7 +5,7 @@ import Input from '@/components/ui/Input';
 import Card from '@/components/ui/Card';
 
 interface UrlInputProps {
-  onUrlSubmit: (url: string) => void;
+  onUrlSubmit: (url: string) => Promise<boolean> | void;
   loading?: boolean;
 }
 
@@ -13,7 +13,7 @@ const UrlInput: React.FC<UrlInputProps> = ({ onUrlSubmit, loading = false }) => 
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!url.trim()) {
@@ -22,14 +22,15 @@ const UrlInput: React.FC<UrlInputProps> = ({ onUrlSubmit, loading = false }) => 
     }
 
     try {
-      new URL(url);
+      new URL(url.trim());
     } catch {
       setError('Geçerli bir URL girin (http:// veya https:// ile başlamalı)');
       return;
     }
 
     setError('');
-    onUrlSubmit(url.trim());
+    const ok = await onUrlSubmit(url.trim());
+    if (ok) setUrl('');
   };
 
   const handleUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {

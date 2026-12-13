@@ -53,11 +53,12 @@ const ChatInput: React.FC<ChatInputProps> = ({
   };
 
   return (
-    <div className="border-t border-[#BCC7D2] bg-[#DCE3EA]/70 backdrop-blur-xs p-4">
-      <form onSubmit={handleSubmit} className="flex gap-3 items-end max-w-4xl mx-auto">
+    <div className="border-t border-[#BCC7D2] bg-[#DCE3EA]/70 backdrop-blur-xs p-3 sm:p-4">
+      <form onSubmit={handleSubmit} className="flex gap-2 sm:gap-3 items-end max-w-4xl mx-auto">
         <div className="flex-1 relative">
           <textarea
             ref={textareaRef}
+            aria-label="Sorunuzu yazın"
             value={message}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
@@ -65,7 +66,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
             disabled={disabled || loading}
             rows={1}
             className={`
-              w-full resize-none rounded-2xl border border-[#BCC7D2] bg-[#F5F9F5] px-4 py-3 text-sm text-[#253341]
+              w-full resize-none rounded-2xl border border-[#BCC7D2] bg-[#F5F9F5] px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#253341]
               placeholder:text-[#3E5164]/75 focus:outline-none focus:ring-2 focus:ring-[#EC7D55] focus:border-[#EC7D55]
               disabled:opacity-60 disabled:cursor-not-allowed shadow-xs transition-all duration-200
             `}
@@ -81,10 +82,11 @@ const ChatInput: React.FC<ChatInputProps> = ({
 
         <Button
           type="submit"
+          aria-label="Mesajı gönder"
           disabled={!message.trim() || loading || disabled}
           loading={loading}
           variant="primary"
-          className="h-11 px-4 rounded-2xl shadow-sm"
+          className="h-11 px-4 rounded-2xl shadow-sm shrink-0"
         >
           {loading ? (
             <Square className="h-4 w-4" />
@@ -95,7 +97,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
       </form>
 
       <div className="flex items-center justify-between mt-2 max-w-4xl mx-auto px-1">
-        <div className="text-xs text-[#3E5164]">
+        <div className="hidden sm:block text-xs text-[#3E5164]">
           <span className="font-semibold text-[#253341]">Shift + Enter</span> ile yeni satır
         </div>
 

@@ -26,14 +26,14 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-[#EDF3EE] text-[#253341]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col h-dvh overflow-hidden bg-[#EDF3EE] text-[#253341]`}
       >
-        <div className="flex-1">
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
           <ErrorBoundary>
             {children}
           </ErrorBoundary>
         </div>
-        <footer className="w-full py-3 text-center text-xs text-[#3E5164] bg-[#EDF3EE] border-t border-[#BCC7D2]">
+        <footer className="shrink-0 w-full py-2 text-center text-xs text-[#3E5164] bg-[#EDF3EE] border-t border-[#BCC7D2]">
           <p>Geliştirici: <a href="https://www.yucelgumus.dev/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#253341] underline hover:text-[#AB421C] transition-colors duration-200">Yücel Gümüş</a></p>
         </footer>
       </body>
